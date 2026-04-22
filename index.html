@@ -1,137 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>0ooo1</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0ooo1</title>
 
-  <!-- AOS Animation -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: white;
-      scroll-behavior: smooth;
-    }
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
 
-    header {
-      position: fixed;
-      width: 100%;
-      top: 0;
-      display: flex;
-      justify-content: space-between;
-      padding: 20px 40px;
-      background: rgba(0,0,0,0.6);
-      backdrop-filter: blur(10px);
-    }
+/* VIDEO BACKGROUND */
+.video-bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
 
-    .logo {
-      font-weight: bold;
-      font-size: 22px;
-    }
+/* NAVBAR */
+header {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+}
 
-    nav a {
-      color: white;
-      margin: 0 10px;
-      text-decoration: none;
-    }
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+}
 
-    section {
-      padding: 120px 20px;
-      text-align: center;
-    }
+/* SECTIONS */
+section {
+  padding: 120px 20px;
+  text-align: center;
+}
 
-    .hero {
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 
-    h1 {
-      font-size: 50px;
-    }
+h1 {
+  font-size: 50px;
+}
 
-    .btn {
-      margin-top: 20px;
-      padding: 12px 25px;
-      background: #3b82f6;
-      border-radius: 8px;
-      color: white;
-      text-decoration: none;
-    }
+.btn {
+  padding: 12px 25px;
+  background: #3b82f6;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+}
 
-    .card {
-      background: #1e293b;
-      margin: 20px;
-      padding: 20px;
-      border-radius: 12px;
-    }
+/* CARDS */
+.card {
+  background: rgba(0,0,0,0.6);
+  margin: 20px;
+  padding: 20px;
+  border-radius: 12px;
+}
 
-    footer {
-      padding: 20px;
-      background: #020617;
-    }
-  </style>
+/* CONTACT */
+input, textarea {
+  width: 80%;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  h1 { font-size: 32px; }
+}
+</style>
+
 </head>
 
 <body>
 
+<!-- BACKGROUND VIDEO -->
+<video autoplay muted loop class="video-bg">
+  <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+</video>
+
 <header>
-  <div class="logo">0ooo1</div>
+  <div>0ooo1</div>
   <nav>
     <a href="#home">Home</a>
-    <a href="#about">About</a>
     <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <section id="home" class="hero">
-  <h1 data-aos="fade-up">Welcome to 0ooo1 🚀</h1>
-  <p data-aos="fade-up" data-aos-delay="200">
-    We create modern digital experiences
-  </p>
-  <a href="#services" class="btn" data-aos="zoom-in" data-aos-delay="400">Get Started</a>
-</section>
-
-<section id="about">
-  <h2 data-aos="fade-right">About Us</h2>
-  <p data-aos="fade-left">
-    We build high-quality websites and apps for modern businesses.
-  </p>
+  <h1 class="animate">Build The Future 🚀</h1>
+  <p class="animate">Modern websites with powerful design</p>
+  <a href="#contact" class="btn animate">Start Now</a>
 </section>
 
 <section id="services">
-  <h2 data-aos="fade-up">Our Services</h2>
+  <h2>Our Services</h2>
 
-  <div class="card" data-aos="zoom-in">
-    Website Development
-  </div>
+  <div class="card animate">Website Development</div>
+  <div class="card animate">App Development</div>
+  <div class="card animate">SEO Optimization</div>
+</section>
 
-  <div class="card" data-aos="zoom-in" data-aos-delay="200">
-    App Development
-  </div>
+<section id="contact">
+  <h2>Contact Us</h2>
 
-  <div class="card" data-aos="zoom-in" data-aos-delay="400">
-    SEO Optimization
-  </div>
+  <!-- FORM -->
+  <form action="https://formspree.io/f/mzzgbyyr" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required><br>
+    <input type="email" name="email" placeholder="Your Email" required><br>
+    <textarea name="message" placeholder="Message"></textarea><br>
+    <button class="btn">Send</button>
+  </form>
 
 </section>
 
-<footer>
+<footer style="text-align:center;padding:20px;background:black;">
   © 2026 0ooo1.com
 </footer>
 
-<!-- AOS Script -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- GSAP ANIMATION -->
 <script>
-  AOS.init({
-    duration: 1000,
-    once: true
-  });
+gsap.from(".animate", {
+  y: 50,
+  opacity: 0,
+  duration: 1,
+  stagger: 0.2
+});
 </script>
 
 </body>
